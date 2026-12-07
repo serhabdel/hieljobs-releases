@@ -1,26 +1,24 @@
 {
-  "version": "1.11.3",
-  "released_at": "2026-10-04T20:44:27Z",
+  "version": "1.12.0",
+  "released_at": "2026-12-07T15:23:52Z",
   "release_notes": "",
-  "release_url": "https://github.com/serhabdel/hieljobs-releases/releases/tag/v1.11.3",
+  "release_url": "https://github.com/serhabdel/hieljobs-releases/releases/tag/v1.12.0",
   "platforms": {
     "windows": {
       "installer": {
-        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.11.3/HielJobs-1.11.3-Setup.exe",
-        "sha256": "69b36d6abde6529db3cc027279b06933bac2dc77d1ebf69093e611d361aeaff8"
+        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.12.0/HielJobs-1.12.0-Setup.exe",
+        "sha256": "50e7b54f7590ab6c3f0703b59f6dd3a43cb65acd0a5c989fc70fe859e1753ea4"
       }
     },
     "linux": {
       "deb": {
-        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.11.3/hieljobs_1.11.3_amd64.deb",
-        "sha256": "abed1bfd9d5de59fe6d3cc40acd00fdf940af255cc70f0072118292b5f63281c"
-      }
-    },
-    "macos": {
-      "dmg": {
-        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.11.3/HielJobs-1.11.3-macos-arm64.dmg",
-        "sha256": "10dd68d13d349f48abf772a9817d26d1a2413bf329b4997b1e633e231589cfd2"
+        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.12.0/hieljobs_1.12.0_amd64.deb",
+        "sha256": "747d58b4d758dce889be7fa24064fa5bb60bac364abe47d21e40fe2e2a2dc496"
       }
     }
+  },
+  "extension": {
+    "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.12.0/hieljobs-extension.zip",
+    "sha256": "6fc1cae62d698d2f8e5719892eb523afe83c69054360c1943203b1cceb974c66"
   }
 }
