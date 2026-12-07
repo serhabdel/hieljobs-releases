@@ -1,24 +1,24 @@
 {
-  "version": "1.12.0",
-  "released_at": "2026-12-07T15:50:43Z",
+  "version": "1.13.0",
+  "released_at": "2026-12-07T20:54:04Z",
   "release_notes": "",
-  "release_url": "https://github.com/serhabdel/hieljobs-releases/releases/tag/v1.12.0",
+  "release_url": "https://github.com/serhabdel/hieljobs-releases/releases/tag/v1.13.0",
   "platforms": {
     "windows": {
       "installer": {
-        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.12.0/HielJobs-1.12.0-Setup.exe",
-        "sha256": "88bca1bbaff650eeacd6ce3a24afe37c35ae0c103f1822bfbbe6c856b63c58b2"
+        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.13.0/HielJobs-1.13.0-Setup.exe",
+        "sha256": "b5e13b7237e809ab2ec4386c76a458e6565f102204f6a65ed5cacfe5875c1c46"
       }
     },
     "linux": {
       "deb": {
-        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.12.0/hieljobs_1.12.0_amd64.deb",
-        "sha256": "2bec6388aab65ae0037d94e94d4fe0b22ebeba3caa09c970dc56e1555ce98091"
+        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.13.0/hieljobs_1.13.0_amd64.deb",
+        "sha256": "565926f0bf22e2ad6edf8e0e7a3bdf6992b1170e8603c3a2c620d8f8685f5848"
       }
     }
   },
   "extension": {
-    "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.12.0/hieljobs-extension.zip",
-    "sha256": "a72d27a11d224b3217ff6736e121a0b0bf219cd4139c479cc2d71b9398bbde72"
+    "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.13.0/hieljobs-extension.zip",
+    "sha256": "6dddb93d2b48b8170b802439988017006ab65de2f465fa8c5ecc385081a8f59a"
   }
 }
