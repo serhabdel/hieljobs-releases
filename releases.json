@@ -1,24 +1,28 @@
 {
-  "version": "1.13.0",
-  "released_at": "2026-12-07T20:54:04Z",
-  "release_notes": "",
-  "release_url": "https://github.com/serhabdel/hieljobs-releases/releases/tag/v1.13.0",
+  "version": "1.14.0",
+  "released_at": "2026-12-12T18:53:09Z",
+  "release_notes": "### Added\n- **Mistral Vibe \u27e8CLI\u27e9 sign-in (`mistral_vibe`)**: added sanctioned credential import from OS keyring (`ai.mistral.vibe`), `~/.vibe/.env`, `~/.vibe/auth.json`, or `MISTRAL_VIBE_API_KEY`/`MISTRAL_API_KEY` via [`external_auth.py`](core/services/external_auth.py), Settings \u2192 AI diagnostics + Mistral Console shortcut, `reasoning_effort` clamping, and `codestral-latest` in the Mistral model & pricing catalog.\n- **Browser extension unit tests**: added [`browser_extension/tests/extension.test.mjs`](browser_extension/tests/extension.test.mjs) (`node --test`) covering autofill, schema.org/JSON-LD extraction, and form scanning.\n- **CI & release hardening**: added Ruff lint gate, FR/ES translation validation, Windows test job, and browser extension tests in [`.github/workflows/ci.yml`](.github/workflows/ci.yml); auto-populated `releases.json` `release_notes` from `CHANGELOG.md` and failed fast on Linux packaging errors in [`.github/workflows/build.yml`](.github/workflows/build.yml).\n\n### Changed\n- **Disabled built-in Cloud AI (`CLOUD_AI_ENABLED = False`)**: removed HielJobs Cloud AI from provider pickers, Settings quota panels, and the launch beta gate; legacy `hieljobs_cloud` configs automatically fall back to a user-configured provider while keeping opt-in telemetry and feedback intact.\n- **Security & database hardening**: upgraded [`_FileFallbackStore`](core/services/secrets.py) to `Fernet` (`PBKDF2HMAC` SHA-256, 200k iterations, per-save random salt) with transparent legacy XOR migration; required valid 64-char SHA-256 checksums in [`UpdateService`](core/services/update_service.py); enforced `https://` (loopback `http://` only) and bounded 429/5xx retries in [`WebhookService`](core/services/webhook_service.py); and added SQLite migration v9 orphan cleanup with `PRAGMA foreign_keys = ON` enabled by default.\n- **Code quality & dependencies**: resolved all 222 Ruff lint issues (including 2 undefined names and unused app shortcuts), split dev dependencies into `requirements-dev.txt`, pinned `tls-client==1.0.1`, removed deprecated `PyPDF2` and unused `httpx`, and updated `hieljobs.spec` to auto-collect `core`/`ui`/`app`/`data` submodules.\n- **Translations & docs**: completed unfinished `[OutboxView]` strings in FR/ES, added French translations for Mistral Vibe UI, removed legacy `.gitlab-ci.yml`, and updated `AGENTS.md`, `CLAUDE.md`, and `docs/ROADMAP.md`.",
+  "release_url": "https://github.com/serhabdel/hieljobs-releases/releases/tag/v1.14.0",
   "platforms": {
     "windows": {
       "installer": {
-        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.13.0/HielJobs-1.13.0-Setup.exe",
-        "sha256": "b5e13b7237e809ab2ec4386c76a458e6565f102204f6a65ed5cacfe5875c1c46"
+        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.14.0/HielJobs-1.14.0-Setup.exe",
+        "sha256": "47da6a81f41319442dec29d473e0803ad5bd88e93045ed0aa95ad6aef335554a"
       }
     },
     "linux": {
+      "appimage": {
+        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.14.0/HielJobs-1.14.0-x86_64.AppImage",
+        "sha256": "d1969ea3cf8eeb5627150d07269aeb45ede1c34db697cfc2e7e7dbede38dcee7"
+      },
       "deb": {
-        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.13.0/hieljobs_1.13.0_amd64.deb",
-        "sha256": "565926f0bf22e2ad6edf8e0e7a3bdf6992b1170e8603c3a2c620d8f8685f5848"
+        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.14.0/hieljobs_1.14.0_amd64.deb",
+        "sha256": "e6f8539e06d625d79d5b8b57b4e81014517b99584c0e7907f16a914b84aaf5d7"
       }
     }
   },
   "extension": {
-    "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.13.0/hieljobs-extension.zip",
-    "sha256": "6dddb93d2b48b8170b802439988017006ab65de2f465fa8c5ecc385081a8f59a"
+    "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.14.0/hieljobs-extension.zip",
+    "sha256": "3bb765df8acc8944dd7d1264b4fb73a4db8d46e95f94eceaafb85df433378402"
   }
 }
