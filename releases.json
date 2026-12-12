@@ -1,28 +1,28 @@
 {
-  "version": "1.14.0",
-  "released_at": "2026-12-12T18:53:09Z",
-  "release_notes": "### Added\n- **Mistral Vibe \u27e8CLI\u27e9 sign-in (`mistral_vibe`)**: added sanctioned credential import from OS keyring (`ai.mistral.vibe`), `~/.vibe/.env`, `~/.vibe/auth.json`, or `MISTRAL_VIBE_API_KEY`/`MISTRAL_API_KEY` via [`external_auth.py`](core/services/external_auth.py), Settings \u2192 AI diagnostics + Mistral Console shortcut, `reasoning_effort` clamping, and `codestral-latest` in the Mistral model & pricing catalog.\n- **Browser extension unit tests**: added [`browser_extension/tests/extension.test.mjs`](browser_extension/tests/extension.test.mjs) (`node --test`) covering autofill, schema.org/JSON-LD extraction, and form scanning.\n- **CI & release hardening**: added Ruff lint gate, FR/ES translation validation, Windows test job, and browser extension tests in [`.github/workflows/ci.yml`](.github/workflows/ci.yml); auto-populated `releases.json` `release_notes` from `CHANGELOG.md` and failed fast on Linux packaging errors in [`.github/workflows/build.yml`](.github/workflows/build.yml).\n\n### Changed\n- **Disabled built-in Cloud AI (`CLOUD_AI_ENABLED = False`)**: removed HielJobs Cloud AI from provider pickers, Settings quota panels, and the launch beta gate; legacy `hieljobs_cloud` configs automatically fall back to a user-configured provider while keeping opt-in telemetry and feedback intact.\n- **Security & database hardening**: upgraded [`_FileFallbackStore`](core/services/secrets.py) to `Fernet` (`PBKDF2HMAC` SHA-256, 200k iterations, per-save random salt) with transparent legacy XOR migration; required valid 64-char SHA-256 checksums in [`UpdateService`](core/services/update_service.py); enforced `https://` (loopback `http://` only) and bounded 429/5xx retries in [`WebhookService`](core/services/webhook_service.py); and added SQLite migration v9 orphan cleanup with `PRAGMA foreign_keys = ON` enabled by default.\n- **Code quality & dependencies**: resolved all 222 Ruff lint issues (including 2 undefined names and unused app shortcuts), split dev dependencies into `requirements-dev.txt`, pinned `tls-client==1.0.1`, removed deprecated `PyPDF2` and unused `httpx`, and updated `hieljobs.spec` to auto-collect `core`/`ui`/`app`/`data` submodules.\n- **Translations & docs**: completed unfinished `[OutboxView]` strings in FR/ES, added French translations for Mistral Vibe UI, removed legacy `.gitlab-ci.yml`, and updated `AGENTS.md`, `CLAUDE.md`, and `docs/ROADMAP.md`.",
-  "release_url": "https://github.com/serhabdel/hieljobs-releases/releases/tag/v1.14.0",
+  "version": "1.15.0",
+  "released_at": "2026-12-12T19:56:08Z",
+  "release_notes": "### Added\n- **JobSpy Global Expansion (16 Job Boards)**: ported `HelloWork` (France) and `SEEK` / `JobStreet` / `Jobsdb` (Australia, New Zealand & APAC) into [`extra/JobSpy`](extra/JobSpy/jobspy/__init__.py) with Windows `tzdata` safety and smooth country fallback, while keeping all 6 custom regional scrapers (`Rekrute`, `EmploiMa`, `DreamJob`, `MarocAnnonces`, `EmploiPublic`, `ANAPEC`) intact. Added a \"France & Europe (HelloWork + LinkedIn + Indeed)\" bundle across Job Search, Autopilot, and Scheduler views plus [`hieljobs.spec`](hieljobs.spec).\n- **Per-Site Circuit Breaker & Stale Listing Filtering**: added [`SiteCircuitBreaker`](core/services/job_search.py) to isolate flaky/blocked job boards automatically, per-site failure isolation in `scrape_jobs`, `exclude_stale` / `max_age_days` filtering, and upstream JobSpy salary & Bayt query fixes.\n- **LinkedIn Safety Shield, Lead Scoring & Preview-Then-Confirm Outreach Studio**: added [`linkedin_safety.py`](core/services/linkedin_safety.py) + SQLite schema v10 (`linkedin_safety_events` & `linkedin_outreach_drafts` in [`database.py`](data/database.py)) featuring 14-day warm-up curves, per-action quotas, immediate 24h authwall/checkpoint lockout, exponential rate-limit cooldowns, deterministic 0\u2013100 hiring-lead scoring (`score_linkedin_post`), post deduplication, live Safety Shield badge + Lockout Reset control in [`LinkedInView`](ui/views/linkedin.py), and [`OutreachPreviewDialog`](ui/views/linkedin_widgets.py) (300-char connection note cap, AI + multilingual EN/FR/ES fallback templates, approve & copy lifecycle).\n- **Local Stdio MCP Server (`scripts/hieljobs_mcp.py`)**: added typed [`HielJobsMCPToolkit`](core/services/mcp_toolkit.py) (4 toolsets, 11 tools across Jobs, LinkedIn Safety/Outreach, CV Fit, and Applications/Suppression) with a zero-dependency JSON-RPC 2.0 stdio server for Claude Desktop, Cursor, and Windsurf.\n\n### Changed\n- **Job Auto-Hunter (Autopilot v2)**: upgraded [`JobCampaignAgent`](core/services/agents/job_campaign_agent.py) and [`AutopilotAgent`](core/services/agents/autopilot_agent.py) with cross-board deduplication, stale (>45d) ghost-job skipping, strict `email_suppressions` enforcement in both email discovery and campaign drafting, exhausted-term early stopping, and a \"Skip stale jobs (>45 days)\" toggle in [`AutopilotPanel`](ui/views/autopilot_panel.py).\n- **Translations & Tests**: updated FR (`1233/1233`) and ES (`680/680`) translations and added 17 new unit & integration tests covering HelloWork/SEEK, Safety Shield/Outreach/MCP, and Autopilot v2.",
+  "release_url": "https://github.com/serhabdel/hieljobs-releases/releases/tag/v1.15.0",
   "platforms": {
     "windows": {
       "installer": {
-        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.14.0/HielJobs-1.14.0-Setup.exe",
-        "sha256": "47da6a81f41319442dec29d473e0803ad5bd88e93045ed0aa95ad6aef335554a"
+        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.15.0/HielJobs-1.15.0-Setup.exe",
+        "sha256": "ffe8918d6f3e1234f87b021f660d6c97bffd7d6b3be4406de3097b5f43331ebc"
       }
     },
     "linux": {
       "appimage": {
-        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.14.0/HielJobs-1.14.0-x86_64.AppImage",
-        "sha256": "d1969ea3cf8eeb5627150d07269aeb45ede1c34db697cfc2e7e7dbede38dcee7"
+        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.15.0/HielJobs-1.15.0-x86_64.AppImage",
+        "sha256": "5c3247947c9032d27607aad252c7a3fe6d3c5a5ff1b7458c0214d0409346bd55"
       },
       "deb": {
-        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.14.0/hieljobs_1.14.0_amd64.deb",
-        "sha256": "e6f8539e06d625d79d5b8b57b4e81014517b99584c0e7907f16a914b84aaf5d7"
+        "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.15.0/hieljobs_1.15.0_amd64.deb",
+        "sha256": "b6021537d6237f9c92e17938033eb1c4d80daf432680b7a6d842100684f76afb"
       }
     }
   },
   "extension": {
-    "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.14.0/hieljobs-extension.zip",
-    "sha256": "3bb765df8acc8944dd7d1264b4fb73a4db8d46e95f94eceaafb85df433378402"
+    "url": "https://github.com/serhabdel/hieljobs-releases/releases/download/v1.15.0/hieljobs-extension.zip",
+    "sha256": "554516c3a76a0539fb2c3f167368b289b50fca93e7e66c93f8625406baf3e479"
   }
 }
